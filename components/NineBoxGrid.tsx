@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Employee, BOX_DEFINITIONS, GridDensity } from '../types';
 import { Trash2, Plus, Users, FileText, Copy } from 'lucide-react';
@@ -259,15 +260,17 @@ const NineBoxGrid: React.FC<NineBoxGridProps> = ({ employees, density, showRoleA
         {renderBox(2, 1)}
         {renderBox(3, 1)}
         
-        {/* Empty State Overlay */}
+        {/* Empty State Overlay - Updated to be non-blocking with pointer-events-none */}
         {employees.length === 0 && !readOnly && (
-          <div className="absolute inset-0 z-40 flex items-center justify-center bg-slate-100/30 backdrop-blur-[1px] animate-in fade-in duration-500">
-             <div className="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center border border-gray-100 max-w-sm text-center">
+          <div className="absolute inset-0 z-40 flex items-center justify-center bg-slate-100/5 pointer-events-none animate-in fade-in duration-500">
+             <div className="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center border border-gray-100 max-w-sm text-center pointer-events-auto">
                  <div className="bg-blue-50 p-4 rounded-full mb-4">
                      <Users size={32} className="text-blue-600" />
                  </div>
-                 <h3 className="text-lg font-bold text-gray-800 mb-2">Matriz Vazia</h3>
-                 <p className="text-gray-500 mb-6 text-sm">Adicione colaboradores ou use o botão (+) em cada quadrante para começar.</p>
+                 <h3 className="text-lg font-bold text-gray-800 mb-2">Matriz Pronta</h3>
+                 <p className="text-gray-500 mb-6 text-sm">
+                    Sua matriz está vazia. Comece a mapear o seu time adicionando colaboradores pelo botão abaixo ou <strong>clique no (+) de um quadrante</strong> para classificar diretamente.
+                 </p>
                  <button 
                     onClick={() => onQuickAdd(2, 2)}
                     className="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 flex items-center gap-2"
