@@ -2,8 +2,8 @@
 import React, { useRef, useState } from 'react';
 import { GridDensity } from '../types';
 import { 
-  Grid2X2, Minus, Maximize2, Info, Plus, Save, Upload, 
-  FolderOpen, Lock, Link, FileJson, Pencil, Check, 
+  Grid2X2, Info, Plus, Save, 
+  FolderOpen, Lock, Link, FileJson, Pencil, 
   PieChart, Printer, Eye, EyeOff, Camera, CopyPlus, UserPlus 
 } from 'lucide-react';
 
@@ -14,7 +14,7 @@ interface HeaderProps {
   setShowRoleAndDept: (show: boolean) => void;
   onOpenLegend: () => void;
   onOpenAnalytics: () => void;
-  onOpenBulkImport: () => void; // Nova prop
+  onOpenBulkImport: () => void;
   employeeCount: number;
   onPrint: () => void;
   onAddEmployee: () => void;
@@ -39,7 +39,6 @@ const Header: React.FC<HeaderProps> = ({
   onOpenLegend,
   onOpenAnalytics,
   onOpenBulkImport,
-  employeeCount, 
   onPrint, 
   onAddEmployee,
   matrixName,
@@ -52,11 +51,8 @@ const Header: React.FC<HeaderProps> = ({
   onShare,
   onCopyImage,
   readOnly,
-  onExitReadOnly
 }) => {
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [isEditingTitle, setIsEditingTitle] = useState(false);
-  const [showSavedFeedback, setShowSavedFeedback] = useState(false);
 
   const handleDensityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       const val = parseInt(e.target.value);
@@ -74,8 +70,6 @@ const Header: React.FC<HeaderProps> = ({
   const handleTitleSubmit = () => {
     setIsEditingTitle(false);
     if (matrixName.trim() === "") setMatrixName("Minha Matriz Nine Box");
-    setShowSavedFeedback(true);
-    setTimeout(() => setShowSavedFeedback(false), 2000);
   };
 
   const btnStyle = "p-1.5 text-gray-600 hover:text-blue-600 hover:bg-white rounded-md transition-all";
@@ -133,21 +127,22 @@ const Header: React.FC<HeaderProps> = ({
            {!readOnly && (
                <div className="flex items-center gap-2">
                   <div className="flex items-center bg-slate-50 rounded-lg p-1 border border-slate-200">
-                      <button onClick={onLoadLocal} className={btnStyle} title="Abrir"><FolderOpen size={16} /></button>
-                      <button onClick={onSaveLocal} className={btnStyle} title="Salvar"><Save size={16} /></button>
-                      <button onClick={onOpenBulkImport} className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-md transition-all" title="Importação em Massa">
+                      <button onClick={onLoadLocal} className={btnStyle} title="Abrir do Navegador"><FolderOpen size={16} /></button>
+                      <button onClick={onSaveLocal} className={btnStyle} title="Salvar Alterações"><Save size={16} /></button>
+                      <button onClick={onSaveAs} className={btnStyle} title="Salvar Como (Criar Cópia)"><CopyPlus size={16} /></button>
+                      <button onClick={onExportJSON} className={btnStyle} title="Exportar Backup (.JSON)"><FileJson size={16} /></button>
+                      <button onClick={onOpenBulkImport} className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-md transition-all border-l border-slate-200 ml-1" title="Importação Rápida">
                           <UserPlus size={16} />
                       </button>
                   </div>
-                  <button onClick={onShare} className={btnStyle} title="Compartilhar"><Link size={16} /></button>
                </div>
            )}
 
            <div className="flex items-center gap-1">
-               <button onClick={onCopyImage} className={btnStyle} title="Câmera"><Camera size={18} /></button>
-               <button onClick={onOpenAnalytics} className={btnStyle} title="Gráficos"><PieChart size={18} /></button>
-               <button onClick={onOpenLegend} className={btnStyle} title="Ajuda"><Info size={18} /></button>
-               <button onClick={onPrint} className={btnStyle} title="Imprimir"><Printer size={18} /></button>
+               <button onClick={onCopyImage} className={btnStyle} title="Capturar Imagem"><Camera size={18} /></button>
+               <button onClick={onOpenAnalytics} className={btnStyle} title="Análise de Dados"><PieChart size={18} /></button>
+               <button onClick={onOpenLegend} className={btnStyle} title="Critérios do Nine Box"><Info size={18} /></button>
+               <button onClick={onPrint} className={btnStyle} title="Imprimir PDF"><Printer size={18} /></button>
            </div>
           
           {!readOnly && (
